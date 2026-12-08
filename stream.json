@@ -18,6 +18,9 @@
         { "id": "en-quadratic", "type": "math", "start": 33.0, "end": 37.0 },
         { "id": "en-matrix", "type": "math", "start": 37.0, "end": 41.0 },
         { "id": "en-integral", "type": "math", "start": 41.0, "end": 45.0 },
-        { "id": "en-outro", "type": "text", "start": 45.0, "end": 49.0 }
+        { "id": "en-taylor", "type": "math", "start": 45.0, "end": 49.0 },
+        { "id": "en-eigen", "type": "math", "start": 49.0, "end": 53.0 },
+        { "id": "en-gradient", "type": "math", "start": 53.0, "end": 57.0 },
+        { "id": "en-outro", "type": "text", "start": 57.0, "end": 61.0 }
     ]
 }
