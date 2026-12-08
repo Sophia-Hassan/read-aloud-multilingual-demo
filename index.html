@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Read-Aloud Maths — Arabic, Polish, English</title>
+        <style>
+            :root {
+                --ink: #14181f;
+                --muted: #5b6472;
+                --line: #dfe3ea;
+                --accent: #1f5fbf;
+                --paper: #ffffff;
+                --wash: #f5f7fb;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--wash);
+                color: var(--ink);
+                font:
+                    17px/1.7 system-ui,
+                    -apple-system,
+                    "Segoe UI",
+                    sans-serif;
+            }
+            header.page {
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                padding: 2.5rem 1.25rem 2rem;
+            }
+            .wrap {
+                margin: 0 auto;
+                max-width: 46rem;
+            }
+            h1 {
+                font-size: clamp(1.6rem, 4vw, 2.2rem);
+                line-height: 1.2;
+                margin: 0 0 0.5rem;
+            }
+            .lede {
+                color: var(--muted);
+                margin: 0 0 1.25rem;
+            }
+            nav.langs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            nav.langs a {
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                color: var(--accent);
+                font-size: 0.9rem;
+                padding: 0.35rem 0.9rem;
+                text-decoration: none;
+            }
+            nav.langs a:hover,
+            nav.langs a:focus-visible {
+                background: var(--accent);
+                color: #fff;
+            }
+            main {
+                padding: 2rem 1.25rem 12rem;
+            }
+            section {
+                background: var(--paper);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                margin: 0 auto 1.75rem;
+                max-width: 46rem;
+                padding: 1.75rem 1.5rem;
+            }
+            section > h2 {
+                border-bottom: 2px solid var(--accent);
+                display: inline-block;
+                font-size: 1.15rem;
+                letter-spacing: 0.02em;
+                margin: 0 0 1rem;
+                padding-bottom: 0.3rem;
+                text-transform: uppercase;
+            }
+            section[lang="ar"] {
+                direction: rtl;
+                text-align: right;
+            }
+            section[lang="ar"] > h2 {
+                border-bottom-color: #0f7a5a;
+            }
+            section[lang="pl"] > h2 {
+                border-bottom-color: #b3261e;
+            }
+            p {
+                margin: 0 0 1rem;
+            }
+            math[display="block"] {
+                background: var(--wash);
+                border-radius: 10px;
+                display: block;
+                font-size: 1.45rem;
+                margin: 1rem 0;
+                overflow-x: auto;
+                padding: 1rem;
+                text-align: center;
+            }
+            .level {
+                color: var(--muted);
+                font-size: 0.8rem;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+            }
+            footer.page {
+                color: var(--muted);
+                font-size: 0.85rem;
+                padding: 0 1.25rem 3rem;
+                text-align: center;
+            }
+            footer.page a {
+                color: var(--accent);
+            }
+        </style>
+        <script type="module" src="https://math-read-aloud-player-production.up.railway.app/player-component.js"></script>
+    </head>
+    <body>
+        <header class="page">
+            <div class="wrap">
+                <h1>Read-Aloud Maths</h1>
+                <p class="lede">
+                    One scrollable page in three languages. The maths gets harder as you go down. Press play and the
+                    browser speaks every paragraph and every equation, highlighting the block it is reading. No audio
+                    file is used: the narration is generated live by the browser's speech engine and MathCAT.
+                </p>
+                <nav class="langs" aria-label="Jump to a language">
+                    <a href="#arabic">العربية</a>
+                    <a href="#polish">Polski</a>
+                    <a href="#english">English</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <math-read-aloud-player narration="tts" lang="en" marked-stream-src="stream.json">
+                <section id="arabic" lang="ar">
+                    <h2>العربية</h2>
+                    <p id="ar-intro">
+                        نبدأ بأبسط شيء: جمع عددين. ثم ننتقل إلى معادلة خطية بمجهول واحد.
+                    </p>
+                    <p class="level">المستوى الأول</p>
+                    <math id="ar-add" display="block" lang="ar">
+                        <mn>٢</mn><mo>+</mo><mn>٣</mn><mo>=</mo><mn>٥</mn>
+                    </math>
+                    <p class="level">المستوى الثاني</p>
+                    <math id="ar-linear" display="block" lang="ar">
+                        <mi>س</mi><mo>+</mo><mn>٢</mn><mo>=</mo><mn>٥</mn>
+                    </math>
+                    <p id="ar-explain">
+                        لحل هذه المعادلة نطرح اثنين من الطرفين، فنحصل على س يساوي ثلاثة.
+                    </p>
+                </section>
+
+                <section id="polish" lang="pl">
+                    <h2>Polski</h2>
+                    <p id="pl-intro">
+                        Teraz równanie liniowe z jedną niewiadomą, a potem układ dwóch równań.
+                    </p>
+                    <p class="level">Poziom pierwszy</p>
+                    <math id="pl-linear" display="block" lang="pl">
+                        <mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>7</mn>
+                    </math>
+                    <p class="level">Poziom drugi</p>
+                    <math id="pl-system" display="block" lang="pl">
+                        <mrow>
+                            <mo>{</mo>
+                            <mtable>
+                                <mtr>
+                                    <mtd><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>7</mn></mtd>
+                                </mtr>
+                                <mtr>
+                                    <mtd><mi>x</mi><mo>−</mo><mi>y</mi><mo>=</mo><mn>2</mn></mtd>
+                                </mtr>
+                            </mtable>
+                        </mrow>
+                    </math>
+                    <p id="pl-explain">
+                        Dodając oba równania stronami otrzymujemy trzy x równe dziewięć, czyli x równe trzy.
+                    </p>
+                </section>
+
+                <section id="english" lang="en">
+                    <h2>English</h2>
+                    <p id="en-intro">
+                        Finally the harder material: the quadratic formula, a determinant, and a definite integral.
+                    </p>
+                    <p class="level">Level one</p>
+                    <math id="en-quadratic" display="block" lang="en">
+                        <mi>x</mi>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow>
+                                <mo>−</mo><mi>b</mi><mo>±</mo>
+                                <msqrt>
+                                    <msup><mi>b</mi><mn>2</mn></msup>
+                                    <mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi>
+                                </msqrt>
+                            </mrow>
+                            <mrow><mn>2</mn><mi>a</mi></mrow>
+                        </mfrac>
+                    </math>
+                    <p class="level">Level two</p>
+                    <math id="en-matrix" display="block" lang="en">
+                        <mrow>
+                            <mo>|</mo>
+                            <mtable>
+                                <mtr>
+                                    <mtd><mi>a</mi></mtd>
+                                    <mtd><mi>b</mi></mtd>
+                                </mtr>
+                                <mtr>
+                                    <mtd><mi>c</mi></mtd>
+                                    <mtd><mi>d</mi></mtd>
+                                </mtr>
+                            </mtable>
+                            <mo>|</mo>
+                        </mrow>
+                        <mo>=</mo>
+                        <mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi>
+                    </math>
+                    <p class="level">Level three</p>
+                    <math id="en-integral" display="block" lang="en">
+                        <msubsup>
+                            <mo>∫</mo>
+                            <mn>0</mn>
+                            <mn>1</mn>
+                        </msubsup>
+                        <msup><mi>x</mi><mn>2</mn></msup>
+                        <mi>d</mi><mi>x</mi>
+                        <mo>=</mo>
+                        <mfrac><mn>1</mn><mn>3</mn></mfrac>
+                    </math>
+                    <p id="en-outro">
+                        That is the whole page. Use the arrow keys to move between blocks, or click any block to hear it
+                        again from that point.
+                    </p>
+                </section>
+            </math-read-aloud-player>
+        </main>
+
+        <footer class="page">
+            Built with
+            <a href="https://github.com/Sophia-Hassan/math-read-aloud-player">math-read-aloud-player</a>. Narration is
+            browser speech plus MathCAT; no recorded audio is loaded.
+        </footer>
+    </body>
+</html>
