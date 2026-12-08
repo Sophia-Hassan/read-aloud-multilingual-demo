@@ -10,6 +10,12 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. A plain static server is enough; the player bundle is loaded from the Railway deployment.
 
+## Host it
+
+The page is three static files, so any static host works. On GitHub Pages: **Settings → Pages → Source: GitHub Actions**, then add `.github/workflows/pages.yml` that uploads the repository root as the artifact. On Netlify or Railway, publish the repository root with no build command.
+
+The only requirement is that the host serves the page over HTTPS, because the player bundle is fetched from an HTTPS origin.
+
 ## How it works
 
 The page contains one `<math-read-aloud-player>` element wrapping three `<section>` blocks:
